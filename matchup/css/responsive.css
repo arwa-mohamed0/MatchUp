@@ -1,0 +1,58 @@
+/* responsive.css - Changes for tablets and phones. */
+
+/* Tablets, and the point where the menu no longer fits on one line */
+@media (max-width: 60rem) {
+  #hero { flex-direction: column; align-items: flex-start; }
+  #hero-text { flex: none; }
+  #venn { flex: none; width: 32rem; align-self: center; }
+
+  #header .container { flex-wrap: wrap; gap: 0 1rem; }
+  #brand { height: 4.25rem; }
+  #menu { flex-wrap: wrap; padding: 0.5rem 0; }
+
+  .js #menu-button {
+    display: block;
+    padding: 0.4rem 1rem;
+    border: 2px solid var(--plum);
+    border-radius: 2rem;
+    background: #fff;
+    color: var(--plum);
+    font: 600 1.0625rem var(--heading);
+    cursor: pointer;
+  }
+  .js #menu { display: none; width: 100%; padding: 0 0 1rem; }
+  .js #menu.open { display: block; }
+  .js #menu li { border-top: 1px solid var(--line); }
+  .js #menu a, .js #menu .link-button { width: 100%; padding: 0.7rem 0.75rem; border: 0; text-align: left; }
+  .js #menu a.current { box-shadow: inset 4px 0 var(--pink); }
+
+  .member { grid-template-columns: 7.5rem 1fr; gap: 1rem 1.25rem; }
+  .member-action { grid-column: 2; text-align: left; }
+  .interest-cards { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Phones */
+@media (max-width: 38rem) {
+  .container { padding: 0 1rem; }
+  #content { padding-top: 1.5rem; }
+  h1 { font-size: 2rem; }
+  #hero h1 { font-size: 2.6rem; }
+
+  /* The two circles shrink with the screen */
+  #venn { width: 100%; height: 58vw; }
+  #venn .side { width: 58vw; height: 58vw; padding-top: 16vw; }
+  #venn .left { padding-left: 4vw; }
+  #venn .right { padding-right: 4vw; }
+  #venn h2 { margin-bottom: 0.25rem; font-size: 1.15rem; }
+  #venn li { font-size: 0.95rem; }
+  #venn-middle { left: 0; width: 100%; height: 58vw; }
+  #venn-middle li { font-size: 1.05rem; }
+
+  #steps, #shortcuts, #filter-form > div { grid-template-columns: 1fr; gap: 0; }
+  #steps li { margin-bottom: 1.25rem; }
+  .interest-cards { grid-template-columns: repeat(2, 1fr); }
+
+  .member { grid-template-columns: 1fr; }
+  .member-action { grid-column: 1; }
+  .overlap { justify-content: flex-start; }
+}

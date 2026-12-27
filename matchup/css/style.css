@@ -1,0 +1,198 @@
+/*
+ * style.css - Colours, type and components for all pages.
+ * Small-screen changes are in responsive.css.
+ *
+ * Contents: 1 fonts and colours, 2 basics, 3 header and footer, 4 buttons and notices,
+ *           5 home page, 6 forms, 7 interests, 8 members, 9 dashboard
+ */
+
+/* ---------- 1. Fonts and colours ---------- */
+@font-face { font-family: "Gabarito"; font-weight: 600; font-display: swap; src: url("../fonts/gabarito-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Gabarito"; font-weight: 800; font-display: swap; src: url("../fonts/gabarito-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson"; font-weight: 400; font-display: swap; src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson"; font-weight: 700; font-display: swap; src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  --plum: #3b1c49;        /* text, and the place where two people overlap */
+  --purple: #7a4e85;      /* you */
+  --pink: #ff91aa;        /* the other person */
+  --blush: #ffeff3;       /* soft background */
+  --line: #dccbe1;
+  --muted: #665070;
+  --red: #b3123f;
+  --heading: "Gabarito", "Trebuchet MS", sans-serif;
+  --body: "Atkinson", Verdana, sans-serif;
+}
+
+/* ---------- 2. Basics ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--plum);
+  background: #fff;
+  font: 1.0625rem/1.55 var(--body);
+}
+
+h1, h2, h3 { margin: 0; font-family: var(--heading); line-height: 1.15; }
+h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
+h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.75rem; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+p { margin: 0 0 1rem; }
+a { color: var(--purple); }
+a:hover { color: var(--plum); }
+
+:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+
+.container { max-width: 66rem; margin: 0 auto; padding: 0 1.5rem; }
+.reading { max-width: 38rem; }
+.section { margin-top: 3rem; }
+.hidden { display: none; }
+
+#content { padding-top: 2.5rem; padding-bottom: 4rem; min-height: 70vh; }
+
+#skip a { position: absolute; left: -999rem; }
+#skip a:focus { left: 1rem; top: 1rem; z-index: 2; padding: 0.5rem 1rem; background: #fff; }
+
+/* ---------- 3. Header and footer ---------- */
+#header { border-bottom: 1px solid var(--line); }
+#header .container { display: flex; align-items: center; justify-content: space-between; min-height: 4.25rem; }
+
+#brand { display: flex; align-items: center; gap: 0.6rem; color: var(--plum); font: 800 1.5rem var(--heading); text-decoration: none; }
+
+#menu { display: flex; align-items: center; gap: 1.4rem; margin: 0; padding: 0; list-style: none; }
+#menu a, #menu .link-button { display: block; padding: 0.35rem 0; border-bottom: 3px solid transparent; color: var(--plum); text-decoration: none; }
+#menu a:hover, #menu .link-button:hover { border-color: var(--line); }
+#menu a.current { border-color: var(--pink); }
+#menu-button { display: none; }
+
+.link-button { border: 0; background: none; font: inherit; cursor: pointer; }
+
+#footer { padding: 1.5rem 0; background: var(--blush); color: var(--muted); font-size: 0.95rem; }
+#footer p { margin: 0; }
+
+/* ---------- 4. Buttons and notices ---------- */
+.button, .hello {
+  display: inline-block;
+  padding: 0.65rem 1.3rem;
+  border: 2px solid var(--plum);
+  border-radius: 2rem;
+  background: var(--plum);
+  color: #fff;
+  font: 600 1.0625rem/1.2 var(--heading);
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover, .hello:hover { border-color: var(--purple); background: var(--purple); color: #fff; }
+.button.quiet, .hello.sent, .hello.connected { background: #fff; color: var(--plum); }
+.button.quiet:hover, .hello.sent:hover, .hello.connected:hover { border-color: var(--plum); background: var(--blush); }
+.button.danger { border-color: var(--red); background: #fff; color: var(--red); }
+.button.danger:hover { background: var(--red); color: #fff; }
+.hello:disabled { opacity: 0.6; cursor: wait; }
+
+.notice { margin-bottom: 2rem; padding: 1rem 1.25rem; border-left: 6px solid var(--pink); background: var(--blush); }
+.notice p:last-child { margin-bottom: 0; }
+
+/* ---------- 5. Home page ---------- */
+#hero { display: flex; align-items: center; justify-content: space-between; gap: 3rem; }
+#hero-text { flex: 1 1 24rem; }
+#hero h1 { font-size: 3.75rem; line-height: 1; letter-spacing: -0.02em; }
+#hero-text p { max-width: 28rem; font-size: 1.2rem; }
+#hero-text .button { margin: 0.5rem 0.5rem 0 0; }
+
+/* Two circles. "multiply" mixes their colours where they cross. */
+#venn { position: relative; flex: 0 0 32rem; height: 20rem; isolation: isolate; }
+#venn ul { margin: 0; padding: 0; list-style: none; }
+#venn .side { position: absolute; top: 0; width: 20rem; height: 20rem; padding-top: 6rem; border-radius: 50%; mix-blend-mode: multiply; }
+#venn .left { left: 0; padding-left: 2.25rem; background: #c9a6d2; }
+#venn .right { right: 0; padding-right: 2.25rem; background: var(--pink); text-align: right; }
+#venn-middle { position: absolute; top: 0; left: 12rem; display: flex; align-items: center; justify-content: center; width: 8rem; height: 20rem; text-align: center; font: 600 1.4rem/1.6 var(--heading); }
+
+#steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin: 0; padding: 0; list-style-position: inside; }
+#steps li { padding-top: 1rem; border-top: 3px solid var(--plum); font: 800 1.25rem var(--heading); }
+#steps h3 { display: inline; }
+#steps p { margin-top: 0.5rem; font: 1.0625rem/1.55 var(--body); }
+
+/* ---------- 6. Forms ---------- */
+.form { max-width: 36rem; }
+.form + .form { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+
+.field { margin-bottom: 1.4rem; }
+.field label, legend { display: block; padding: 0; font: 600 1.125rem var(--heading); }
+.hint { display: block; margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+input[type="text"], input[type="password"], input[type="date"], select, textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #8f7699;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+input.invalid, textarea.invalid { border: 2px solid var(--red); }
+
+.error, .ok { display: block; margin-top: 0.3rem; font-size: 0.95rem; }
+.error { color: var(--red); font-weight: 700; }
+.ok { color: #1d6b43; }
+.error:empty, .ok:empty { display: none; }
+
+fieldset { margin: 0 0 1.6rem; padding: 0; border: 0; }
+
+/* Radio buttons and checkboxes shown as pills. The input stays for keyboards. */
+.choice { position: relative; display: inline-block; margin: 0.5rem 0.35rem 0 0; cursor: pointer; }
+.choice input { position: absolute; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choice span { display: block; padding: 0.4rem 1rem; border: 2px solid var(--pink); border-radius: 2rem; }
+.choice:hover span { background: var(--blush); }
+.choice input:checked + span { border-color: var(--plum); background: var(--plum); color: #fff; }
+.choice input:focus-visible + span { outline: 3px solid var(--purple); outline-offset: 2px; }
+
+/* ---------- 7. Interests ---------- */
+#interest-list h2 { margin-top: 2rem; }
+.interest-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.interest-card {
+  width: 100%;
+  height: 6.5rem;
+  border: 3px solid var(--pink);
+  border-radius: 50%;
+  background: var(--blush);
+  color: var(--plum);
+  font: 600 1.25rem var(--heading);
+  cursor: pointer;
+}
+.interest-card:hover { background: #ffdbe3; }
+.interest-card.chosen { border-color: var(--plum); background: var(--plum); color: #fff; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.tags li { padding: 0.1rem 0.75rem; border: 1px solid var(--line); border-radius: 2rem; font-size: 0.95rem; }
+.tags .shared { border-color: var(--pink); background: var(--pink); }
+
+/* ---------- 8. Members ---------- */
+.members { margin: 0 0 1rem; padding: 0; list-style: none; }
+.member { display: grid; grid-template-columns: 8.5rem 1fr 13rem; gap: 1.75rem; padding: 1.75rem 0; border-top: 1px solid var(--line); }
+.member p { margin-bottom: 0.5rem; }
+.member .facts { color: var(--muted); }
+.member .shared-count { margin-bottom: 0.4rem; font-weight: 700; }
+.member-action { text-align: right; }
+.hello-message { margin-top: 0.6rem; font-size: 0.95rem; overflow-wrap: anywhere; }
+
+/* Your circle and theirs. More shared interests, more overlap. */
+.overlap { display: flex; align-self: start; justify-content: center; isolation: isolate; }
+.circle { display: flex; align-items: center; width: 4.25rem; height: 4.25rem; padding: 0 0.7rem; border-radius: 50%; mix-blend-mode: multiply; font: 800 1.4rem var(--heading); }
+.circle.me { background: #c9a6d2; }
+.circle.them { justify-content: flex-end; background: var(--pink); }
+.overlap-1 .them { margin-left: -0.7rem; }
+.overlap-2 .them { margin-left: -1.25rem; }
+.overlap-3 .them { margin-left: -1.75rem; }
+.overlap-4 .them { margin-left: -2.25rem; }
+
+#filter-form > div { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1.25rem; }
+#result-count { font-weight: 700; }
+
+/* ---------- 9. Dashboard ---------- */
+#shortcuts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 2.5rem; margin: 0; padding: 0; list-style: none; }
+#shortcuts li { padding: 0.9rem 0; border-top: 1px solid var(--line); }
+#shortcuts a { display: block; font: 600 1.25rem var(--heading); }
+#shortcuts span { color: var(--muted); }
